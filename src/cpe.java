@@ -5,8 +5,6 @@ import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicReference;
 
-import com.sun.tools.jdeps.Graph;
-
 /** P3 starter. Java 21: java --source 21 cpe.java [port] (default 8080).
  * Complete RoutingController.handle and ForwardingTableBuilder.build.
  * Find the P3 Prompt and Tutorial under Modules in Canvas.
@@ -124,11 +122,11 @@ final class RoutingController {
         long acceptedNanos = System.nanoTime();
 
         if (event instanceof InitialTopology init) {
-            if (initialized) throw new IllegalStateException("Initilized");
+            if (initialized) throw new IllegalStateException("Already initialized");
             graph.initialize(init.nodes(), init.links());
             initialized = true;
         } else if (event instanceof LinkChange link) {
-            if (!initialized) throw new IllegalStateException("Not Initialized");
+            if (!initialized) throw new IllegalStateException("Not initialized");
             graph.change(link.a(), link.b(), link.up(), link.cost());
         }
 
